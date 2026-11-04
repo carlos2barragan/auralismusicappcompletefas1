@@ -1,3 +1,4 @@
+import { GENEROS_AUDIUS, esGeneroAudius } from "../servicios/generosAudius.js";
 import mongoose from "mongoose";
 import Usuario from "../Modelos/usuariosModelos.js";
 import Cantante from "../Modelos/cantanteModelos.js";
@@ -409,7 +410,12 @@ export const listarGeneros = async (req, res) => {
       Canciones.aggregate([{ $match: { genero: { $nin: [null, ""] } } }, { $group: { _id: { $toLower: { $trim: { input: "$genero" } } }, n: { $sum: 1 }, nombre: { $first: "$genero" } } }]),
     ]);
     const mapa = new Map();
-    usados.forEach((u) => mapa.set(u._id, { nombre: u.nombre.trim(), canciones: u.n, registrado: false }));
+    // Catálogo de Audius: siempre aparece completo, con o sin canciones propias.
+    GENEROS_AUDIUS.forEach((n) => mapa.set(n.toLowerCase(), { nombre: n, canciones: 0, registrado: false, audius: true }));
+    usados.forEach((u) => {
+      const k = u._id;
+      mapa.set(k, { ...(mapa.get(k) || { nombre: u.nombre.trim(), registrado: false, audius: false }), canciones: u.n });
+    });
     registrados.forEach((g) => {
       const k = g.nombre.toLowerCase();
       mapa.set(k, { nombre: g.nombre, canciones: mapa.get(k)?.canciones || 0, registrado: true });
