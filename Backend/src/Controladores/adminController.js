@@ -418,7 +418,8 @@ export const listarGeneros = async (req, res) => {
     });
     registrados.forEach((g) => {
       const k = g.nombre.toLowerCase();
-      mapa.set(k, { nombre: g.nombre, canciones: mapa.get(k)?.canciones || 0, registrado: true });
+      const previo = mapa.get(k);
+      mapa.set(k, { nombre: previo?.audius ? previo.nombre : g.nombre, canciones: previo?.canciones || 0, registrado: true, audius: !!previo?.audius });
     });
     res.json([...mapa.values()].sort((a, b) => b.canciones - a.canciones || a.nombre.localeCompare(b.nombre, "es")));
   } catch (e) { res.status(500).json({ message: "Error al listar los géneros" }); }
