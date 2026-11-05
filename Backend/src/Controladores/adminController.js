@@ -441,6 +441,8 @@ export const renombrarGenero = async (req, res) => {
     const actual = limpiarNombre(req.query.nombre);
     const nuevo = limpiarNombre(req.body?.nombre);
     if (!actual || !nuevo) return res.status(400).json({ message: "Indica el género y el nuevo nombre" });
+    if (esGeneroAudius(actual)) return res.status(400).json({ message: "Es un género del catálogo de Audius: no se puede renombrar" });
+    if (esGeneroAudius(nuevo)) return res.status(409).json({ message: "Ese nombre ya está en el catálogo de Audius" });
     const choque = nuevo.toLowerCase() !== actual.toLowerCase() && await Genero.findOne({ nombre: exacto(nuevo) });
     if (choque) return res.status(409).json({ message: "Ya existe un género con ese nombre" });
     await Genero.findOneAndUpdate({ nombre: exacto(actual) }, { nombre: nuevo }, { upsert: true });
@@ -453,6 +455,7 @@ export const borrarGenero = async (req, res) => {
   try {
     const nombre = limpiarNombre(req.query.nombre);
     if (!nombre) return res.status(400).json({ message: "Indica el género" });
+    if (esGeneroAudius(nombre)) return res.status(400).json({ message: "Es un género del catálogo de Audius: no se puede borrar" });
     await Genero.deleteOne({ nombre: exacto(nombre) });
     const r = await Canciones.updateMany({ genero: exacto(nombre) }, { genero: "" });
     res.json({ message: "Género eliminado", canciones: r.modifiedCount ?? 0 });
