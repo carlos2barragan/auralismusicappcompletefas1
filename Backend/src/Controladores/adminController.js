@@ -429,6 +429,7 @@ export const crearGenero = async (req, res) => {
   try {
     const nombre = limpiarNombre(req.body?.nombre);
     if (!nombre) return res.status(400).json({ message: "Escribe el nombre del género" });
+    if (esGeneroAudius(nombre)) return res.status(409).json({ message: "Ese género ya está en el catálogo de Audius" });
     if (await Genero.findOne({ nombre: exacto(nombre) })) return res.status(409).json({ message: "Ese género ya existe" });
     const g = await Genero.create({ nombre });
     res.status(201).json(g);
