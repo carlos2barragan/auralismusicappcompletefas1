@@ -53,14 +53,14 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   cargarTodo(): void {
     this.cargando = true; this.error = false; this.fallo = null;
     this.cargarResumen(); this.cargarVivo(); this.cargarActividad();
-    this.admin.top().subscribe({ next: t => this.top = t, error: () => this.error = true });
-    this.admin.reciente().subscribe({ next: r => this.reciente = r, error: () => this.error = true });
+    this.admin.top().subscribe({ next: t => this.top = t, error: e => { this.error = true; this.fallo ??= describirError(e); } });
+    this.admin.reciente().subscribe({ next: r => this.reciente = r, error: e => { this.error = true; this.fallo ??= describirError(e); } });
   }
 
   cargarResumen(): void {
     this.admin.resumen().subscribe({
       next: r => { this.resumen = r; this.metricas = this.construir(r); this.cargando = false; },
-      error: () => { this.cargando = false; this.error = true; },
+      error: e => { this.cargando = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
