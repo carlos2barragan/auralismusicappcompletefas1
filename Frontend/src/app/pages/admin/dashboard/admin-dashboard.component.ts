@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../../utils/http-error';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -32,6 +33,7 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   cargando = true;
   cargandoActividad = true;
   error = false;
+  fallo: ErrorVisible | null = null;
   ultimaActualizacion = 0;
   metricas: Metrica[] = [];
   readonly hace = (iso: string) => haceTiempo(iso);
@@ -49,7 +51,7 @@ export class AdminDashboardComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void { this.sub.unsubscribe(); }
 
   cargarTodo(): void {
-    this.cargando = true; this.error = false;
+    this.cargando = true; this.error = false; this.fallo = null;
     this.cargarResumen(); this.cargarVivo(); this.cargarActividad();
     this.admin.top().subscribe({ next: t => this.top = t, error: () => this.error = true });
     this.admin.reciente().subscribe({ next: r => this.reciente = r, error: () => this.error = true });
