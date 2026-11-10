@@ -31,7 +31,7 @@ export interface ReporteAdmin {
   _id: string; tipo: 'cancion' | 'perfil' | 'playlist'; objetivoId: string; objetivoNombre: string; motivo: string; detalle: string;
   estado: 'pendiente' | 'descartado' | 'resuelto'; accion: string; createdAt: string; reportadoPor?: { _id: string; nombre: string };
 }
-export interface GeneroAdmin { nombre: string; canciones: number; registrado: boolean }
+export interface GeneroAdmin { nombre: string; canciones: number; registrado: boolean; audius: boolean }
 export interface ActividadReciente { tipo: 'registro' | 'cancion' | 'solicitud' | 'reporte'; actor: string; texto: string; fecha: string }
 
 type Consulta = Record<string, string | number | undefined | null>;
