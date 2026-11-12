@@ -12,8 +12,8 @@
 
   @if (error && !resumen) {
     <div class="adm-card err" role="alert">
-      <h2>No pudimos cargar el panel</h2>
-      <p>Revisa tu conexión e inténtalo de nuevo.</p>
+      <h2>{{ fallo?.titulo || 'No pudimos cargar el panel' }}</h2>
+      <p>{{ fallo?.detalle }}</p>
       <button type="button" class="adm-btn primary" (click)="cargarTodo()">Reintentar</button>
     </div>
   } @else {
