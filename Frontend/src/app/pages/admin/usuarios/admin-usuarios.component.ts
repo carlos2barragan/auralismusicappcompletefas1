@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../../utils/http-error';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +27,7 @@ export class AdminUsuariosComponent implements OnInit, OnDestroy {
   items: UsuarioAdmin[] = [];
   total = 0; pagina = 1; paginas = 1; limite = 10;
   cargando = true; error = false;
+  fallo: ErrorVisible | null = null;
   q = ''; rol = ''; plan = ''; estado = ''; desde = ''; hasta = '';
   sort: Col = 'createdAt'; dir: 'asc' | 'desc' = 'desc';
   yo = '';
@@ -59,10 +61,10 @@ export class AdminUsuariosComponent implements OnInit, OnDestroy {
   }
 
   cargar(): void {
-    this.cargando = true; this.error = false;
+    this.cargando = true; this.error = false; this.fallo = null;
     this.admin.usuarios(this.consulta({ page: this.pagina, limit: this.limite })).subscribe({
       next: r => { this.items = r.items; this.total = r.total; this.paginas = r.paginas; this.pagina = r.pagina; this.cargando = false; },
-      error: () => { this.cargando = false; this.error = true; },
+      error: e => { this.cargando = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
