@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../../utils/http-error';
 import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -20,6 +21,7 @@ const TIPO: Record<string, string> = { cancion: 'Canción', perfil: 'Perfil', pl
 export class AdminReportesComponent implements OnInit {
   items: ReporteAdmin[] = [];
   cargando = true; error = false;
+  fallo: ErrorVisible | null = null;
   filtro: '' | 'pendiente' | 'resuelto' | 'descartado' = 'pendiente';
   trabajando = new Set<string>();
   readonly tipoTxt = TIPO;
@@ -35,10 +37,10 @@ export class AdminReportesComponent implements OnInit {
   elegir(f: '' | 'pendiente' | 'resuelto' | 'descartado'): void { this.filtro = f; this.cargar(); }
 
   cargar(): void {
-    this.cargando = true; this.error = false;
+    this.cargando = true; this.error = false; this.fallo = null;
     this.admin.reportes(this.filtro).subscribe({
       next: r => { this.items = r; this.cargando = false; },
-      error: () => { this.cargando = false; this.error = true; },
+      error: e => { this.cargando = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
