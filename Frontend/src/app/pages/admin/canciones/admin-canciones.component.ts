@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../../utils/http-error';
 import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +27,7 @@ export class AdminCancionesComponent implements OnInit, OnDestroy {
   items: CancionAdmin[] = [];
   total = 0; pagina = 1; paginas = 1; limite = 10;
   cargando = true; error = false;
+  fallo: ErrorVisible | null = null;
   q = ''; estado = '';
   sort: Col = 'createdAt'; dir: 'asc' | 'desc' = 'desc';
   trabajando = new Set<string>();
@@ -57,10 +59,10 @@ export class AdminCancionesComponent implements OnInit, OnDestroy {
   private consulta(extra: Record<string, any> = {}) { return { q: this.q.trim(), estado: this.estado, sort: this.sort, dir: this.dir, ...extra }; }
 
   cargar(): void {
-    this.cargando = true; this.error = false;
+    this.cargando = true; this.error = false; this.fallo = null;
     this.admin.canciones(this.consulta({ page: this.pagina, limit: this.limite })).subscribe({
       next: r => { this.items = r.items; this.total = r.total; this.paginas = r.paginas; this.pagina = r.pagina; this.cargando = false; },
-      error: () => { this.cargando = false; this.error = true; },
+      error: e => { this.cargando = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
