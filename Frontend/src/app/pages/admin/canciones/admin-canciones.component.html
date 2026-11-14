@@ -41,7 +41,7 @@
         @if (cargando) {
           @for (i of [1,2,3,4,5]; track i) { <tr><td colspan="6"><div class="skeleton adm-sk-row" style="margin: 2px 0"></div></td></tr> }
         } @else if (error) {
-          <tr><td colspan="6"><div class="adm-empty"><h3>No pudimos cargar las canciones</h3><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div></td></tr>
+          <tr><td colspan="6"><div class="adm-empty"><h3>No pudimos cargar las canciones</h3><p class="adm-sub">{{ fallo?.titulo }}. {{ fallo?.detalle }}</p><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div></td></tr>
         } @else if (items.length === 0) {
           <tr><td colspan="6">
             <div class="adm-empty">
