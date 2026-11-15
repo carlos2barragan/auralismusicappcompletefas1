@@ -18,7 +18,7 @@
   @if (cargando) {
     <div class="list">@for (i of [1,2,3]; track i) { <div class="skeleton card-sk"></div> }</div>
   } @else if (error) {
-    <div class="adm-card" role="alert"><h2>No pudimos cargar los reportes</h2><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div>
+    <div class="adm-card" role="alert"><h2>No pudimos cargar los reportes</h2><p class="adm-sub">{{ fallo?.titulo }}. {{ fallo?.detalle }}</p><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div>
   } @else if (items.length === 0) {
     <div class="adm-card">
       <div class="adm-empty">
