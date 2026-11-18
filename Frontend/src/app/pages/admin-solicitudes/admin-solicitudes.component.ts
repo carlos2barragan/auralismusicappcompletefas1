@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../utils/http-error';
 import { Component, OnInit } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +22,7 @@ export class AdminSolicitudesComponent implements OnInit {
   solicitudes: any[] = [];
   loading = false;
   error = false;
+  fallo: ErrorVisible | null = null;
   filtro: string = 'pendiente';
   q = '';
   procesando: Record<string, boolean> = {};
@@ -41,10 +43,10 @@ export class AdminSolicitudesComponent implements OnInit {
   }
 
   cargar(): void {
-    this.loading = true; this.error = false;
+    this.loading = true; this.error = false; this.fallo = null;
     this.solicitudService.listar(this.filtro || undefined).subscribe({
       next: (data) => { this.solicitudes = data; this.loading = false; },
-      error: () => { this.loading = false; this.error = true; },
+      error: e => { this.loading = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
