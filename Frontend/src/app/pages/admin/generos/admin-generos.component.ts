@@ -1,3 +1,4 @@
+import { describirError, ErrorVisible } from '../../../utils/http-error';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HeaderComponent } from '../../../components/header/header.component';
@@ -16,6 +17,7 @@ import { AlertService } from '../../../services/alert.service';
 export class AdminGenerosComponent implements OnInit {
   generos: GeneroAdmin[] = [];
   cargando = true; error = false;
+  fallo: ErrorVisible | null = null;
   nuevo = '';
   creando = false;
   trabajando = new Set<string>();
