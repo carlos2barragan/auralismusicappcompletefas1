@@ -19,11 +19,18 @@ export class AdminGenerosComponent implements OnInit {
   cargando = true; error = false;
   fallo: ErrorVisible | null = null;
   nuevo = '';
+  q = '';
   creando = false;
   trabajando = new Set<string>();
 
   constructor(private admin: AdminService, private alert: AlertService) {}
 
+  get visibles(): GeneroAdmin[] {
+    const q = this.q.trim().toLowerCase();
+    return q ? this.generos.filter(g => g.nombre.toLowerCase().includes(q)) : this.generos;
+  }
+  get totalAudius(): number { return this.generos.filter(g => g.audius).length; }
+  get propios(): number { return this.generos.filter(g => !g.audius).length; }
   ngOnInit(): void { this.cargar(); }
 
   cargar(): void {
