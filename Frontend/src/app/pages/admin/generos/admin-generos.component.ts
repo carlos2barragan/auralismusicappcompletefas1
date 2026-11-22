@@ -34,10 +34,10 @@ export class AdminGenerosComponent implements OnInit {
   ngOnInit(): void { this.cargar(); }
 
   cargar(): void {
-    this.cargando = true; this.error = false;
+    this.cargando = true; this.error = false; this.fallo = null;
     this.admin.generos().subscribe({
       next: g => { this.generos = g; this.cargando = false; },
-      error: () => { this.cargando = false; this.error = true; },
+      error: e => { this.cargando = false; this.error = true; this.fallo = describirError(e); },
     });
   }
 
