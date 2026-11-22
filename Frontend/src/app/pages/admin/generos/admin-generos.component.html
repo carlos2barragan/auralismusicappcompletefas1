@@ -17,6 +17,9 @@
     <button type="submit" class="adm-btn primary" [disabled]="!nuevo.trim() || creando">{{ creando ? 'Creando…' : 'Crear género' }}</button>
   </form>
 
+  <div class="adm-toolbar" role="search" style="margin-top: 14px">
+    <input class="adm-input" type="search" name="q" [(ngModel)]="q" placeholder="Buscar género" aria-label="Buscar género" autocomplete="off" />
+  </div>
   @if (cargando) {
     <div class="adm-card" style="margin-top: 14px">@for (i of [1,2,3]; track i) { <div class="skeleton adm-sk-row" style="margin: 6px 0"></div> }</div>
   } @else if (error) {
