@@ -23,13 +23,13 @@
   @if (cargando) {
     <div class="adm-card" style="margin-top: 14px">@for (i of [1,2,3]; track i) { <div class="skeleton adm-sk-row" style="margin: 6px 0"></div> }</div>
   } @else if (error) {
-    <div class="adm-card" role="alert" style="margin-top: 14px"><h2>No pudimos cargar los géneros</h2><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div>
-  } @else if (generos.length === 0) {
+    <div class="adm-card" role="alert" style="margin-top: 14px"><h2>No pudimos cargar los géneros</h2><p class="adm-sub">{{ fallo?.titulo }}. {{ fallo?.detalle }}</p><button type="button" class="adm-btn primary" (click)="cargar()">Reintentar</button></div>
+  } @else if (visibles.length === 0) {
     <div class="adm-card" style="margin-top: 14px">
       <div class="adm-empty">
         <app-frog [sleeping]="true" style="--frog-size: 120px"></app-frog>
-        <h3>Todavía no hay géneros</h3>
-        <p>Crea el primero con el formulario de arriba.</p>
+        <h3>{{ q ? 'Ningún género coincide' : 'Todavía no hay géneros' }}</h3>
+        <p>{{ q ? 'Prueba con otro nombre.' : 'Crea el primero con el formulario de arriba.' }}</p>
       </div>
     </div>
   } @else {
