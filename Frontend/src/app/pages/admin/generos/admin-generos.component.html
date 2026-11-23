@@ -43,10 +43,14 @@
               <td><span class="origen" [class.audius]="g.audius">{{ g.audius ? 'Audius' : 'Auralis' }}</span></td>
               <td class="num">{{ g.canciones }}</td>
               <td>
+                @if (g.audius) {
+                  <span class="fijo">Catálogo de Audius</span>
+                } @else {
                 <div class="acts">
                   <button type="button" class="adm-btn sm" (click)="editar(g)" [disabled]="trabajando.has(g.nombre)" [attr.aria-label]="'Editar ' + g.nombre">Editar</button>
                   <button type="button" class="adm-btn sm danger" (click)="borrar(g)" [disabled]="trabajando.has(g.nombre)" [attr.aria-label]="'Borrar ' + g.nombre">Borrar</button>
                 </div>
+                }
               </td>
             </tr>
           }
