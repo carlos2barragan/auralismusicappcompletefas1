@@ -34,12 +34,13 @@
     </div>
   } @else {
     <div class="adm-tablebox" style="margin-top: 14px" role="region" aria-label="Lista de géneros" tabindex="0">
-      <table class="adm-table" style="min-width: 520px">
-        <thead><tr><th scope="col"><span>Género</span></th><th scope="col" class="num"><span style="justify-content: flex-end">Canciones</span></th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
+      <table class="adm-table" style="min-width: 620px">
+        <thead><tr><th scope="col"><span>Género</span></th><th scope="col"><span>Origen</span></th><th scope="col" class="num"><span style="justify-content: flex-end">Canciones</span></th><th scope="col"><span class="sr-only">Acciones</span></th></tr></thead>
         <tbody>
-          @for (g of generos; track g.nombre) {
+          @for (g of visibles; track g.nombre) {
             <tr>
               <td class="nombre">{{ g.nombre }}</td>
+              <td><span class="origen" [class.audius]="g.audius">{{ g.audius ? 'Audius' : 'Auralis' }}</span></td>
               <td class="num">{{ g.canciones }}</td>
               <td>
                 <div class="acts">
