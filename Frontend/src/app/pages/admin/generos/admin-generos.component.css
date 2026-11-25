@@ -3,3 +3,6 @@
 .nuevo { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
 .nombre { font-weight: 600; text-transform: capitalize; }
 .adm-tablebox:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.origen { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.origen.audius { color: #C9C1FF; border-color: #4a4380; background: rgba(156, 140, 255, .12); }
+.fijo { font-size: 12px; color: var(--faint); }
